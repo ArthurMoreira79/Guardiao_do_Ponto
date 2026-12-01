@@ -1,33 +1,46 @@
-/* Design tokens for Guardião do Ponto */
+/* Design tokens — Guardião do Ponto
+ * Identidade: azulejo de São Luís. Cobalto e cal para a marca;
+ * verde, amarelo e vermelho reservados ao status dos pontos (Cartão 06).
+ */
 :root {
-  /* Brand & surface palette (aligned with Design Thinking doc) */
-  --color-primary: #114b5f;
-  --color-primary-dark: #0b3544;
-  --color-primary-light: #e8f1f4;
-  --color-accent: #c88a1e;
-  --color-accent-light: #fdf4e3;
+  /* Marca */
+  --mare: #0e2a47;          /* tinta escura: cabeçalho, títulos */
+  --mare-2: #173a60;        /* superfícies sobre a maré */
+  --cobalto: #2447a8;       /* azulejo: ações principais */
+  --cobalto-escuro: #1b3784;
+  --azulejo-claro: #dce5f5; /* seleção, hover */
+  --azulejo-claro-2: #eef3fb;
+  --cal: #eef2f7;           /* fundo da página */
 
-  --color-bg: #f4f6f8;
+  /* Aliases usados pelos componentes */
+  --color-primary: var(--cobalto);
+  --color-primary-dark: var(--mare);
+  --color-primary-light: var(--azulejo-claro-2);
+  --color-accent: var(--cobalto);
+  --color-accent-light: var(--azulejo-claro-2);
+
+  --color-bg: var(--cal);
   --color-surface: #ffffff;
-  --color-surface-muted: #f0f3f6;
-  --color-border: #dce3e8;
+  --color-surface-muted: #f5f7fb;
+  --color-border: #d5deea;
+  --color-border-strong: #b7c4d8;
 
-  /* Typography */
-  --color-text: #1c2833;
-  --color-text-muted: #556575;
+  --color-text: #13263c;
+  --color-text-muted: #4d5f74;
   --color-text-inverse: #ffffff;
 
-  /* Semantic status colors (Cartão 06) */
-  --status-green: #1e8e5a;
-  --status-green-bg: #e7f6ee;
-  --status-yellow: #c87b12;
-  --status-yellow-bg: #fef5e4;
-  --status-red: #c93b3b;
-  --status-red-bg: #fdecec;
-  --status-info: #2264a8;
-  --status-info-bg: #eaf2fb;
+  /* Status (Cartão 06) — usados só para estado de ponto */
+  --status-green: #17784a;
+  --status-green-bg: #e3f4ea;
+  --status-yellow: #9a5b00;
+  --status-yellow-dot: #e0a100;
+  --status-yellow-bg: #fdf1d6;
+  --status-red: #b8312a;
+  --status-red-bg: #fbe5e3;
+  --status-info: var(--cobalto);
+  --status-info-bg: var(--azulejo-claro-2);
 
-  /* WhatsApp simulator tokens */
+  /* Simulador do WhatsApp */
   --wa-header: #075e54;
   --wa-teal: #128c7e;
   --wa-green: #25d366;
@@ -35,11 +48,17 @@
   --wa-bubble-in: #ffffff;
   --wa-bubble-out: #d9fdd3;
 
-  /* Font families */
-  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "Consolas", "Courier New", monospace;
+  /* Tipografia */
+  --font-display: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
 
-  /* Spacing scale */
+  --text-xs: 0.8125rem;  /* 13 */
+  --text-sm: 0.9375rem;  /* 15 */
+  --text-md: 1.0625rem;  /* 17 — corpo */
+  --text-lg: 1.25rem;    /* 20 */
+  --text-xl: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
+
+  /* Espaçamento */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -47,20 +66,22 @@
   --space-5: 1.25rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
+  --space-10: 2.5rem;
 
-  /* Radii */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
+  /* Raios: hierarquia, não um raio único */
+  --radius-sm: 8px;    /* controles */
+  --radius-md: 10px;   /* itens */
+  --radius-lg: 14px;   /* painéis */
+  --radius-xl: 22px;   /* folhas e celular */
   --radius-full: 9999px;
 
-  /* Shadows */
-  --shadow-sm: 0 1px 3px rgba(17, 75, 95, 0.08);
-  --shadow-md: 0 4px 14px rgba(17, 75, 95, 0.12);
-  --shadow-lg: 0 12px 30px rgba(17, 75, 95, 0.18);
+  /* Sombras: só para o que flutua (pinos, modais, toasts) */
+  --shadow-sm: 0 1px 2px rgba(14, 42, 71, 0.08);
+  --shadow-md: 0 4px 12px rgba(14, 42, 71, 0.14);
+  --shadow-lg: 0 18px 40px rgba(14, 42, 71, 0.24);
 
   /* Layout */
   --container-max: 1280px;
-  --header-height: 68px;
+  --tap: 44px;
+  --bottom-nav-h: 64px;
 }

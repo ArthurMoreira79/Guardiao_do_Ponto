@@ -1,4 +1,4 @@
-/* Base reset, typography, and accessible utilities */
+/* Reset, tipografia e utilitários acessíveis */
 *,
 *::before,
 *::after {
@@ -13,10 +13,12 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
+  font-size: var(--text-md);
   color: var(--color-text);
   background-color: var(--color-bg);
   line-height: 1.5;
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
@@ -28,6 +30,15 @@ ul,
 ol,
 figure {
   margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  text-wrap: balance;
 }
 
 ul,
@@ -54,9 +65,43 @@ button {
   cursor: pointer;
 }
 
+code {
+  font-size: 0.92em;
+  background: var(--azulejo-claro-2);
+  padding: 0.05em 0.35em;
+  border-radius: 4px;
+}
+
 :focus-visible {
-  outline: 3px solid var(--color-accent);
+  outline: 3px solid var(--cobalto);
   outline-offset: 2px;
+}
+
+.icon {
+  width: 1.25em;
+  height: 1.25em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -100px;
+  z-index: 100;
+  background: #fff;
+  color: var(--mare);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: var(--space-2);
 }
 
 .sr-only {
@@ -75,15 +120,19 @@ button {
 }
 
 .text-sm {
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
 }
 
 .text-xs {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
+}
+
+.text-green {
+  color: var(--status-green);
 }
 
 .fw-semibold {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .fw-bold {
@@ -92,4 +141,15 @@ button {
 
 .hidden {
   display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

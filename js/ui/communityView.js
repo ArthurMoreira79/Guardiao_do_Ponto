@@ -26,14 +26,14 @@
     container.innerHTML =
       '<div class="view-header">' +
       '  <div>' +
-      '    <h2 class="view-title">Comunidade, Mutirões & Ranking "Bairro Mais Preparado"</h2>' +
-      '    <p class="view-desc">Mobilização comunitária conduzida por Seu Carlos, reconhecimento de guardiões (Cartões 10 e 11) e educação ambiental (Cartão 12).</p>' +
+      '    <h2 class="view-title">Mutirões e ranking</h2>' +
+      '    <p class="view-desc">Seu Carlos marca o mutirão e vê quem confirmou. As ruas que mais cuidam dos seus pontos sobem no ranking "Bairro mais preparado".</p>' +
       "  </div>" +
       "</div>" +
       '<div class="grid-2">' +
       '  <section class="card">' +
       '    <div class="card-header">' +
-      '      <h3 class="card-title">Agenda de Mutirões (Cartão 10)</h3>' +
+      '      <h3 class="card-title">Agenda de mutirões</h3>' +
       '      <span class="badge badge--info">' + state.mutiroes.length + " mutirão(ões)</span>" +
       "    </div>" +
       '    <div class="card-body stack-md">' +
@@ -54,11 +54,11 @@
             '      <div class="fw-bold">' + h.escapeHtml(mt.title) + "</div>" +
             '      <div class="text-xs text-muted">' + h.formatDate(mt.date) + " às " + h.escapeHtml(mt.time) + " · " + h.escapeHtml(mt.location) + "</div>" +
             "    </div>" +
-            '    <span class="badge ' + (mt.status === "concluido" ? "badge--green" : "badge--yellow") + '">' + h.escapeHtml(mt.status.toUpperCase()) + "</span>" +
+            '    <span class="badge ' + (mt.status === "concluido" ? "badge--green" : "badge--yellow") + '">' + (mt.status === "concluido" ? "Concluído" : "Agendado") + "</span>" +
             "  </div>" +
             '  <div class="text-xs text-muted">Organizador: <strong>' + h.escapeHtml(mt.organizerName) + "</strong> · Confirmados (" + volunteerNames.length + "): " + h.escapeHtml(volunteerNames.join(", ")) + "</div>" +
             (mt.afterPhotoUrl
-              ? '<img class="history-thumb" style="width:100%; height:110px;" src="' + mt.afterPhotoUrl + '" alt="Foto depois do mutirão"/>'
+              ? '<img class="history-thumb history-thumb--wide" src="' + mt.afterPhotoUrl + '" alt="Foto depois do mutirão"/>'
               : "") +
             (mt.status !== "concluido"
               ? '<div class="point-actions">' +
@@ -72,8 +72,8 @@
           );
         })
         .join("") +
-      '      <form id="form-new-mutirao" class="card" style="background: var(--color-surface-muted);">' +
-      '        <div class="card-header"><h4 class="card-title">Organizar Novo Mutirão</h4></div>' +
+      '      <form id="form-new-mutirao" class="card card--muted">' +
+      '        <div class="card-header"><h4 class="card-title">Organizar novo mutirão</h4></div>' +
       '        <div class="card-body stack-sm">' +
       '          <div class="field"><label for="mt-title">Nome do mutirão</label><input id="mt-title" class="input" required placeholder="Ex.: Mutirão da Rua São José"/></div>' +
       '          <div class="grid-2">' +
@@ -93,11 +93,11 @@
       '  <div class="stack-md">' +
       '    <section class="card">' +
       '      <div class="card-header">' +
-      '        <h3 class="card-title">Ranking "Bairro Mais Preparado" (Cartão 11)</h3>' +
+      '        <h3 class="card-title">Ranking "Bairro mais preparado"</h3>' +
       '        <span class="badge badge--green">Pré-período chuvoso</span>' +
       "      </div>" +
       '      <div class="table-wrap">' +
-      '        <table class="data-table">' +
+      '        <table class="data-table data-table--rank">' +
       "          <thead><tr><th>#</th><th>Rua / Bairro</th><th>Pontos limpos</th><th>Guardiões</th><th>Pontuação</th></tr></thead>" +
       "          <tbody>" +
       ranking
@@ -117,7 +117,7 @@
       "        </table>" +
       "      </div>" +
       '      <div class="card-body">' +
-      '        <h4 class="card-title" style="margin-bottom:0.5rem;">Selos de Guardião (4 checagens seguidas)</h4>' +
+      '        <h4 class="card-title card-title--spaced">Selos de guardião (4 checagens seguidas)</h4>' +
       '        <div class="row-wrap">' +
       state.users
         .filter(function (u) {

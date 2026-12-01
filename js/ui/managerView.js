@@ -52,11 +52,11 @@
     container.innerHTML =
       '<div class="view-header">' +
       '  <div>' +
-      '    <h2 class="view-title">Painel do Gestor · Defesa Civil & Limpeza Urbana</h2>' +
-      '    <p class="view-desc">Priorização preventiva baseada em dados de recorrência, checagens recentes e guardiões ativos (Cartão 07).</p>' +
+      '    <h2 class="view-title">Painel do gestor</h2>' +
+      '    <p class="view-desc">Para a Defesa Civil e a limpeza urbana decidirem onde agir primeiro, com base em recorrência, checagens recentes e guardiões ativos.</p>' +
       "  </div>" +
       '  <div class="row-wrap">' +
-      '    <button type="button" class="btn btn-accent" id="mgr-rain-btn">Disparar Alerta de Chuva Forte</button>' +
+      '    <button type="button" class="btn btn-accent" id="mgr-rain-btn">Disparar alerta de chuva forte</button>' +
       "  </div>" +
       "</div>" +
       (!isAuthorized
@@ -74,15 +74,15 @@
       '  <div class="kpi-card kpi-card--red"><div class="kpi-value">' + avgHours + 'h</div><div class="kpi-label">Tempo médio até atendimento</div></div>' +
       "</div>" +
       (openFloodAlerts.length > 0
-        ? '<section class="card" style="margin-bottom:1.25rem; border-color: var(--status-red);">' +
-          '  <div class="card-header" style="background: var(--status-red-bg);">' +
-          '    <h3 class="card-title" style="color: var(--status-red);">Alertas "Alagou Aqui" Ativos (' + openFloodAlerts.length + ")</h3>" +
+        ? '<section class="card card--alert">' +
+          '  <div class="card-header">' +
+          '    <h3 class="card-title">Alertas "alagou aqui" ativos (' + openFloodAlerts.length + ")</h3>" +
           "  </div>" +
           '  <div class="card-body stack-sm">' +
           openFloodAlerts
             .map(function (al) {
               return (
-                '<div class="row-wrap" style="justify-content:space-between; border-bottom:1px solid var(--color-border); padding-bottom:0.5rem;">' +
+                '<div class="row-wrap row-between alert-row">' +
                 "  <div>" +
                 '    <strong>' + h.escapeHtml(al.pointTitle) + "</strong> · " + h.escapeHtml(al.neighborhood) +
                 '    <div class="text-xs text-muted">Reportado por ' + h.escapeHtml(al.reportedBy) + " em " + h.formatDateTime(al.createdAt) +
@@ -130,13 +130,13 @@
       "    </select>" +
       "  </div>" +
       "</div>" +
-      '<section class="card" style="margin-bottom:1.25rem;">' +
+      '<section class="card card--spaced">' +
       '  <div class="card-header">' +
-      '    <h3 class="card-title">Pontos Ordenados por Recorrência de Alagamento</h3>' +
+      '    <h3 class="card-title">Pontos por recorrência de alagamento</h3>' +
       '    <span class="text-xs text-muted">Priorização orientada por dados</span>' +
       "  </div>" +
       '  <div class="table-wrap">' +
-      '    <table class="data-table">' +
+      '    <table class="data-table data-table--stack">' +
       "      <thead><tr><th>Ponto / Bairro</th><th>Tipo</th><th>Status</th><th>Recorrência</th><th>Guardião</th><th>Última checagem</th><th>Ação</th></tr></thead>" +
       "      <tbody>" +
       sortedPoints
@@ -144,14 +144,14 @@
           var meta = h.statusMeta(pt.status);
           var guardian = Guardiao.domain.getUserById(state, pt.guardianId);
           return (
-            "<tr>" +
-            "  <td><strong>" + h.escapeHtml(pt.title) + '</strong><div class="text-xs text-muted">' + h.escapeHtml(pt.neighborhood) + " · " + h.escapeHtml(pt.street) + "</div></td>" +
-            "  <td>" + h.pointTypeLabel(pt.type) + "</td>" +
-            '  <td><span class="badge ' + meta.badge + '">' + meta.label + "</span></td>" +
-            "  <td><strong>" + pt.recurrenceCount + "x</strong></td>" +
-            "  <td>" + (guardian ? h.escapeHtml(guardian.name) : '<span class="badge badge--yellow">Sem guardião</span>') + "</td>" +
-            "  <td>" + h.daysSince(pt.lastCheckedAt) + " dia(s) atrás</td>" +
-            "  <td>" +
+            '<tr class="' + (pt.floodingNow ? "is-flooding" : "") + '">' +
+            '  <td data-label="Ponto"><strong>' + h.escapeHtml(pt.title) + '</strong><div class="text-xs text-muted">' + h.escapeHtml(pt.neighborhood) + " · " + h.escapeHtml(pt.street) + "</div></td>" +
+            '  <td data-label="Tipo">' + h.pointTypeLabel(pt.type) + "</td>" +
+            '  <td data-label="Status"><span class="badge ' + meta.badge + '">' + meta.label + "</span></td>" +
+            '  <td data-label="Recorrência"><strong>' + pt.recurrenceCount + "x</strong></td>" +
+            '  <td data-label="Guardião">' + (guardian ? h.escapeHtml(guardian.name) : '<span class="badge badge--yellow">Sem guardião</span>') + "</td>" +
+            '  <td data-label="Checado">' + h.daysSince(pt.lastCheckedAt) + " dia(s) atrás</td>" +
+            '  <td class="td-action">' +
             (isAuthorized
               ? '<button type="button" class="btn btn-sm btn-success" data-attend-id="' + pt.id + '">Marcar atendido</button>'
               : '<span class="text-xs text-muted">Somente Ana</span>') +
@@ -166,7 +166,7 @@
       "</section>" +
       '<section class="card">' +
       '  <div class="card-header">' +
-      '    <h3 class="card-title">Solicitações de Coleta de Lixo Volumoso (Cartão 09)</h3>' +
+      '    <h3 class="card-title">Pedidos de coleta de lixo volumoso</h3>' +
       '    <span class="text-xs text-muted">Integração com limpeza urbana</span>' +
       "  </div>" +
       '  <div class="card-body stack-md">' +
@@ -178,16 +178,16 @@
                 '<div class="history-item">' +
                 '  <img class="history-thumb" src="' + pk.photoUrl + '" alt="Foto do item para coleta"/>' +
                 '  <div class="stack-sm">' +
-                '    <div class="row-wrap" style="justify-content:space-between;">' +
+                '    <div class="row-wrap row-between">' +
                 "      <strong>" + h.escapeHtml(pk.description) + "</strong>" +
                 '      <span class="badge ' + (pk.status === "pendente" ? "badge--yellow" : "badge--green") + '">' + h.escapeHtml(pk.status.toUpperCase()) + "</span>" +
                 "    </div>" +
                 '    <div class="text-xs text-muted">' + h.escapeHtml(pk.neighborhood) + " · " + h.escapeHtml(pk.street) + " · Pedido por " + h.escapeHtml(pk.requesterName) + "</div>" +
                 (pk.scheduledDate
-                  ? '<div class="text-xs fw-semibold" style="color: var(--status-green);">Coleta prevista: ' + h.formatDate(pk.scheduledDate) + "</div>"
+                  ? '<div class="text-xs fw-semibold text-green">Coleta prevista: ' + h.formatDate(pk.scheduledDate) + "</div>"
                   : isAuthorized
                   ? '<div class="row-wrap">' +
-                    '  <input type="date" class="input" style="max-width:170px;" id="pk-date-' + pk.id + '" value="2026-12-03"/>' +
+                    '  <input type="date" class="input input--date" id="pk-date-' + pk.id + '" value="2026-12-03"/>' +
                     '  <button type="button" class="btn btn-sm btn-primary" data-schedule-pk="' + pk.id + '">Agendar e avisar morador</button>' +
                     "</div>"
                   : '<div class="text-xs text-muted">Aguardando agendamento da limpeza urbana.</div>') +

@@ -21,18 +21,18 @@
     container.innerHTML =
       '<div class="view-header">' +
       '  <div>' +
-      '    <h2 class="view-title">Mapa Colaborativo e Status Público dos Pontos</h2>' +
-      '    <p class="view-desc">Acompanhe em tempo real o estado dos bueiros, canais, esquinas e terrenos de São Luís – MA, adote pontos sem guardião (' +
+      '    <h2 class="view-title">Pontos do bairro</h2>' +
+      '    <p class="view-desc">Veja como estão os bueiros, canais, esquinas e terrenos que alagam, e adote um ponto perto de casa. ' +
       orphanCount +
-      ' disponíveis) e consulte o histórico de antes e depois.</p>' +
+      ' ponto(s) ainda sem guardião.</p>' +
       "  </div>" +
       '  <div class="row-wrap">' +
-      '    <button class="btn btn-primary" id="btn-open-new-point">+ Marcar Ponto Crítico</button>' +
+      '    <button class="btn btn-primary" id="btn-open-new-point">Marcar ponto crítico</button>' +
       "  </div>" +
       "</div>" +
       (state.rainForecastActive
         ? '<div class="alert-banner alert-banner--danger">' +
-          "  <span><strong>Alerta de Chuva Forte ativo:</strong> verifique pontos há mais de 7 dias sem checagem antes da chuva.</span>" +
+          "  <span><strong>Alerta de chuva forte:</strong> verifique pontos há mais de 7 dias sem checagem antes da chuva.</span>" +
           '  <button class="btn btn-sm btn-outline" id="btn-goto-chat-alert">Abrir alertas no WhatsApp</button>' +
           "</div>"
         : "") +
@@ -40,7 +40,7 @@
       '<div class="grid-map-layout">' +
       '  <section class="card">' +
       '    <div class="card-header">' +
-      '      <h3 class="card-title">Mapa do Piloto · Bairros Alagáveis</h3>' +
+      '      <h3 class="card-title">Mapa do piloto</h3>' +
       '      <span class="text-xs text-muted">' +
       filtered.length +
       " ponto(s) exibido(s)</span>" +
@@ -51,13 +51,13 @@
       '        <span><span class="badge badge--green"><span class="status-dot"></span>Verde: Cuidado</span></span>' +
       '        <span><span class="badge badge--yellow"><span class="status-dot"></span>Amarelo: Atenção</span></span>' +
       '        <span><span class="badge badge--red"><span class="status-dot"></span>Vermelho: Crítico</span></span>' +
-      '        <span class="text-xs">Destaque âmbar = ponto sem guardião</span>' +
+      '        <span class="legend-orphan">Contorno tracejado: sem guardião</span>' +
       "      </div>" +
       "    </div>" +
       "  </section>" +
       '  <section class="card">' +
       '    <div class="card-header">' +
-      '      <h3 class="card-title">Pontos Mapeados</h3>' +
+      '      <h3 class="card-title">Pontos mapeados</h3>' +
       '      <span class="text-xs text-muted">Perfil: ' +
       h.escapeHtml(activeUser.name) +
       "</span>" +
@@ -131,7 +131,7 @@
       '      <option value="terreno"' + (filters.type === "terreno" ? " selected" : "") + ">Terreno</option>" +
       "    </select>" +
       "  </div>" +
-      '  <label class="row-wrap text-sm" style="padding-bottom: 0.35rem;">' +
+      '  <label class="check-field text-sm">' +
       '    <input type="checkbox" id="filter-orphans"' + (filters.onlyOrphans ? " checked" : "") + " />" +
       "    <span>Somente sem guardião</span>" +
       "  </label>" +
@@ -173,18 +173,26 @@
 
     return (
       '<div class="map-canvas" aria-label="Mapa esquemático dos bairros alagáveis">' +
-      '  <svg class="map-svg" viewBox="0 0 800 550" preserveAspectRatio="none" aria-hidden="true">' +
-      '    <rect width="800" height="550" fill="#eef3f5"/>' +
-      '    <path d="M0 190 Q 260 150, 440 280 T 800 320" fill="none" stroke="#9ecae1" stroke-width="26" stroke-linecap="round"/>' +
-      '    <path d="M0 190 Q 260 150, 440 280 T 800 320" fill="none" stroke="#6baed6" stroke-width="6" stroke-dasharray="10 8"/>' +
-      '    <line x1="90" y1="60" x2="720" y2="60" stroke="#d5dde2" stroke-width="12"/>' +
-      '    <line x1="160" y1="0" x2="160" y2="550" stroke="#d5dde2" stroke-width="10"/>' +
-      '    <line x1="540" y1="0" x2="540" y2="550" stroke="#d5dde2" stroke-width="10"/>' +
-      '    <line x1="60" y1="410" x2="740" y2="410" stroke="#d5dde2" stroke-width="10"/>' +
-      '    <text x="190" y="95" fill="#4b6476" font-size="18" font-weight="700" font-family="Segoe UI, sans-serif">COROADINHO</text>' +
-      '    <text x="85" y="455" fill="#4b6476" font-size="17" font-weight="700" font-family="Segoe UI, sans-serif">VILA EMBRATEL</text>' +
-      '    <text x="595" y="445" fill="#4b6476" font-size="17" font-weight="700" font-family="Segoe UI, sans-serif">ANIL</text>' +
-      '    <text x="340" y="255" fill="#2c6f94" font-size="13" font-weight="600" font-family="Segoe UI, sans-serif">Canal Principal</text>' +
+      '<svg class="map-svg" viewBox="0 0 800 550" preserveAspectRatio="none" aria-hidden="true">' +
+      '<rect width="800" height="550" fill="#E3E9F2"/>' +
+      '<g fill="#EDF1F7"><rect x="20" y="80" width="120" height="70" rx="6"/><rect x="20" y="170" width="120" height="90" rx="6"/><rect x="20" y="280" width="120" height="110" rx="6"/><rect x="20" y="430" width="120" height="100" rx="6"/><rect x="180" y="80" width="150" height="70" rx="6"/><rect x="180" y="170" width="150" height="90" rx="6"/><rect x="180" y="280" width="150" height="110" rx="6"/><rect x="180" y="430" width="150" height="100" rx="6"/><rect x="350" y="80" width="170" height="70" rx="6"/><rect x="350" y="170" width="170" height="90" rx="6"/><rect x="350" y="280" width="170" height="110" rx="6"/><rect x="350" y="430" width="170" height="100" rx="6"/><rect x="560" y="80" width="140" height="70" rx="6"/><rect x="560" y="170" width="140" height="90" rx="6"/><rect x="560" y="280" width="140" height="110" rx="6"/><rect x="560" y="430" width="140" height="100" rx="6"/><rect x="720" y="80" width="70" height="70" rx="6"/><rect x="720" y="170" width="70" height="90" rx="6"/><rect x="720" y="280" width="70" height="110" rx="6"/><rect x="720" y="430" width="70" height="100" rx="6"/></g>' +
+      '<g stroke="#FFFFFF" stroke-linecap="round">' +
+      '<line x1="0" y1="64" x2="800" y2="64" stroke-width="14"/>' +
+      '<line x1="160" y1="0" x2="160" y2="550" stroke-width="12"/>' +
+      '<line x1="540" y1="0" x2="540" y2="550" stroke-width="12"/>' +
+      '<line x1="0" y1="410" x2="800" y2="410" stroke-width="12"/>' +
+      '<line x1="340" y1="0" x2="340" y2="550" stroke-width="6"/>' +
+      '<line x1="710" y1="0" x2="710" y2="550" stroke-width="6"/>' +
+      '</g>' +
+      '<path d="M-20 196 C 160 150, 300 170, 440 282 S 700 330, 820 318" fill="none" stroke="#2447A8" stroke-opacity="0.12" stroke-width="70" stroke-linecap="round"/>' +
+      '<path d="M-20 196 C 160 150, 300 170, 440 282 S 700 330, 820 318" fill="none" stroke="#7F9BD8" stroke-width="30" stroke-linecap="round"/>' +
+      '<path d="M-20 196 C 160 150, 300 170, 440 282 S 700 330, 820 318" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="14 10"/>' +
+      '<g font-family="Archivo, Segoe UI, sans-serif" font-stretch="125%" font-weight="800" fill="#0E2A47" fill-opacity="0.55" font-size="24">' +
+      '<text x="186" y="112">Coroadinho</text>' +
+      '<text x="28" y="462">Vila Embratel</text>' +
+      '<text x="580" y="462">Anil</text>' +
+      '</g>' +
+      '<text x="356" y="236" font-family="Atkinson Hyperlegible, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#1B3784" transform="rotate(24 356 236)">Canal principal</text>' +
       "  </svg>" +
       pins +
       "</div>"
@@ -234,10 +242,10 @@
               : '<span class="badge badge--yellow">Sem guardião</span>') +
             "    <span>· Checado há " + days + " dia(s)</span>" +
             "    <span>· Recorrência: " + pt.recurrenceCount + "x</span>" +
-            (pt.floodingNow ? '<span class="badge badge--red">ALAGANDO AGORA</span>' : "") +
+            (pt.floodingNow ? '<span class="badge badge--red">Alagando agora</span>' : "") +
             "  </div>" +
             '  <div class="point-actions">' +
-            '    <button type="button" class="btn btn-sm btn-primary" data-detail-id="' + pt.id + '">Ver detalhes & histórico</button>' +
+            '    <button type="button" class="btn btn-sm btn-primary" data-detail-id="' + pt.id + '">Ver histórico</button>' +
             '    <button type="button" class="btn btn-sm btn-outline" data-adopt-id="' + pt.id + '">' +
             (guardian ? "Apoiar ponto" : "Adotar ponto") +
             "</button>" +
@@ -315,15 +323,15 @@
         : "") +
       "          </div>" +
       (guardian && (guardian.id === activeUser.id || activeUser.role === "lider")
-        ? '<div class="row-wrap" style="margin-top:0.4rem;">' +
-          '  <select id="modal-transfer-select" class="select" style="max-width:220px;">' + transferOptions + "</select>" +
+        ? '<div class="row-wrap transfer-row">' +
+          '  <select id="modal-transfer-select" class="select">' + transferOptions + "</select>" +
           '  <button type="button" class="btn btn-sm btn-outline" id="modal-transfer-btn">Passar ponto para outra pessoa</button>' +
           "</div>"
         : "") +
       "        </div>" +
       "      </div>" +
       '      <form id="modal-checkin-form" class="card">' +
-      '        <div class="card-header"><h4 class="card-title">Registrar checagem com foto (Cartão 05)</h4></div>' +
+      '        <div class="card-header"><h4 class="card-title">Registrar checagem com foto</h4></div>' +
       '        <div class="card-body stack-sm">' +
       '          <div class="grid-2">' +
       '            <div class="field">' +
@@ -350,7 +358,7 @@
       "        </div>" +
       "      </form>" +
       '      <div>' +
-      '        <h4 class="card-title" style="margin-bottom:0.5rem;">Histórico de Antes e Depois (Cartão 06)</h4>' +
+      '        <h4 class="card-title card-title--spaced">Histórico de antes e depois</h4>' +
       '        <div class="history-list">' +
       pt.history
         .map(function (item) {
@@ -359,7 +367,7 @@
             '  <img class="history-thumb" src="' + item.photoUrl + '" alt="Foto do ponto"/>' +
             '  <div class="stack-sm">' +
             '    <div class="row-wrap">' +
-            '      <span class="badge badge--neutral">' + h.escapeHtml(item.kind.toUpperCase()) + "</span>" +
+            '      <span class="badge badge--neutral">' + h.escapeHtml(item.kind.charAt(0).toUpperCase() + item.kind.slice(1)) + "</span>" +
             '      <span class="text-xs text-muted">' + h.formatDateTime(item.createdAt) + " · " + h.escapeHtml(item.authorName) + "</span>" +
             "    </div>" +
             '    <p class="text-sm">' + h.escapeHtml(item.note) + "</p>" +
@@ -454,7 +462,7 @@
       '<div class="modal-backdrop" id="new-point-backdrop" role="dialog" aria-modal="true" aria-labelledby="new-point-title">' +
       '  <div class="modal-panel">' +
       '    <div class="modal-header">' +
-      '      <h3 id="new-point-title" class="card-title">Marcar Novo Ponto Crítico (Cartão 02)</h3>' +
+      '      <h3 id="new-point-title" class="card-title">Marcar ponto crítico</h3>' +
       '      <button type="button" class="btn btn-sm btn-outline" id="btn-close-modal">Fechar</button>' +
       "    </div>" +
       '    <form id="new-point-form" class="modal-body">' +
