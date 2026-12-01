@@ -1,0 +1,66 @@
+/* Design tokens for Guardião do Ponto */
+:root {
+  /* Brand & surface palette (aligned with Design Thinking doc) */
+  --color-primary: #114b5f;
+  --color-primary-dark: #0b3544;
+  --color-primary-light: #e8f1f4;
+  --color-accent: #c88a1e;
+  --color-accent-light: #fdf4e3;
+
+  --color-bg: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f0f3f6;
+  --color-border: #dce3e8;
+
+  /* Typography */
+  --color-text: #1c2833;
+  --color-text-muted: #556575;
+  --color-text-inverse: #ffffff;
+
+  /* Semantic status colors (Cartão 06) */
+  --status-green: #1e8e5a;
+  --status-green-bg: #e7f6ee;
+  --status-yellow: #c87b12;
+  --status-yellow-bg: #fef5e4;
+  --status-red: #c93b3b;
+  --status-red-bg: #fdecec;
+  --status-info: #2264a8;
+  --status-info-bg: #eaf2fb;
+
+  /* WhatsApp simulator tokens */
+  --wa-header: #075e54;
+  --wa-teal: #128c7e;
+  --wa-green: #25d366;
+  --wa-bg: #efeae2;
+  --wa-bubble-in: #ffffff;
+  --wa-bubble-out: #d9fdd3;
+
+  /* Font families */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Consolas", "Courier New", monospace;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(17, 75, 95, 0.08);
+  --shadow-md: 0 4px 14px rgba(17, 75, 95, 0.12);
+  --shadow-lg: 0 12px 30px rgba(17, 75, 95, 0.18);
+
+  /* Layout */
+  --container-max: 1280px;
+  --header-height: 68px;
+}

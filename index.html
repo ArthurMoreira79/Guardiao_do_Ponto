@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guardião do Ponto · Protótipo Interativo (São Luís – MA)</title>
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="header-inner">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">🛡️</div>
+            <div>
+              <h1 class="brand-title">Guardião do Ponto</h1>
+              <p class="brand-subtitle">
+                Protótipo IHC / Design Thinking · Bairros alagáveis de São Luís – MA
+              </p>
+            </div>
+          </div>
+
+          <div class="header-controls">
+            <div class="persona-picker">
+              <label for="persona-select">Persona ativa:</label>
+              <select id="persona-select" aria-label="Selecionar persona ativa"></select>
+            </div>
+            <button type="button" class="btn btn-header" id="btn-header-rain">
+              🌧️ Simular Chuva Forte
+            </button>
+            <button type="button" class="btn btn-header" id="btn-reset-demo">
+              ↺ Resetar Storage
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <nav class="app-nav" aria-label="Navegação principal">
+        <div class="nav-inner" role="tablist">
+          <button type="button" class="nav-tab" role="tab" data-tab="map" aria-selected="true">
+            🗺️ Mapa & Status Público
+          </button>
+          <button type="button" class="nav-tab" role="tab" data-tab="chat" aria-selected="false">
+            💬 Chatbot WhatsApp
+          </button>
+          <button type="button" class="nav-tab" role="tab" data-tab="manager" aria-selected="false">
+            🏛️ Painel do Gestor
+          </button>
+          <button type="button" class="nav-tab" role="tab" data-tab="community" aria-selected="false">
+            🤝 Mutirões & Ranking
+          </button>
+        </div>
+      </nav>
+
+      <main class="app-main" id="view-root" tabindex="-1"></main>
+
+      <footer class="app-footer">
+        Guardião do Ponto · Etapa 4 (Prototipação) baseada no documento de Design Thinking (etapas 1 a 3.3.2) · Dados persistidos localmente no <code>localStorage</code> do navegador.
+      </footer>
+    </div>
+
+    <div id="modal-root"></div>
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script defer src="js/ui/helpers.js"></script>
+    <script defer src="js/state/seed.js"></script>
+    <script defer src="js/state/storage.js"></script>
+    <script defer src="js/services/geo.js"></script>
+    <script defer src="js/services/domain.js"></script>
+    <script defer src="js/services/chatbot.js"></script>
+    <script defer src="js/ui/mapView.js"></script>
+    <script defer src="js/ui/chatView.js"></script>
+    <script defer src="js/ui/managerView.js"></script>
+    <script defer src="js/ui/communityView.js"></script>
+    <script defer src="js/main.js"></script>
+  </body>
+</html>
