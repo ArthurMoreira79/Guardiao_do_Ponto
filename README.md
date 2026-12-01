@@ -2,6 +2,14 @@
 
 Protótipo funcional desenvolvido com **HTML, CSS e JavaScript puro** a partir do documento de Design Thinking do projeto **Guardião do Ponto** (etapas 1 a 3.3.2), rodando integralmente no `localStorage` do navegador (sem backend ou infraestrutura).
 
+## Identidade visual
+
+A marca parte do **azulejo do Centro Histórico de São Luís**: um azulejo em SVG é o logo e forma a faixa sob o cabeçalho.
+
+- **Cores:** Maré `#0E2A47`, Cobalto `#2447A8`, Azulejo claro `#DCE5F5` e Cal `#EEF2F7`. Verde, amarelo e vermelho ficam reservados ao status dos pontos (Cartão 06).
+- **Tipografia:** [Archivo](https://fonts.google.com/specimen/Archivo) expandida nos títulos e [Atkinson Hyperlegible](https://fonts.google.com/specimen/Atkinson+Hyperlegible) no texto, uma fonte pensada para baixa visão (persona *Dona Raimunda*).
+- **Responsivo:** no celular, navegação inferior fixa, modais como folha inferior, painel do gestor em cartões e alvos de toque de no mínimo 44 px.
+
 ## Como executar
 
 - **Modo direto:** abra o arquivo `index.html` no navegador (funciona via `file://` sem precisar de servidor).
@@ -9,11 +17,12 @@ Protótipo funcional desenvolvido com **HTML, CSS e JavaScript puro** a partir d
 
 ## Organização dos arquivos (baixo acoplamento)
 
-- `index.html` — Estrutura semântica do app e carregamento ordenado dos módulos.
+- `index.html` — Estrutura semântica do app, ícones SVG e carregamento ordenado dos módulos.
+- `assets/` — Azulejo do logo (`azulejo.svg`) e da faixa do cabeçalho (`azulejo-band.svg`).
 - `css/`
-  - `tokens.css` — Variáveis de cor, tipografia, espaçamentos e sombras.
+  - `tokens.css` — Paleta, tipografia, espaçamentos, raios e sombras.
   - `base.css` — Reset, tipografia, acessibilidade e utilitários.
-  - `layout.css` — Shell responsivo, cabeçalho, navegação e grids.
+  - `layout.css` — Shell responsivo (mobile first), cabeçalho, navegação e grids.
   - `components.css` — Cartões, mapa colaborativo, simulador do WhatsApp, tabelas e modais.
 - `js/`
   - `state/seed.js` — Dados iniciais realistas de São Luís – MA e das personas (*Dona Raimunda*, *Seu Carlos*, *Ana*).
@@ -38,3 +47,20 @@ Protótipo funcional desenvolvido com **HTML, CSS e JavaScript puro** a partir d
 - **10 · Organizar mutirão:** criação por liderança, confirmação de presença e conclusão com foto de "depois".
 - **11 · Ranking "Bairro Mais Preparado":** pontuação por rua + selo de guardião após 4 checagens seguidas.
 - **12 · Microconteúdos ambientais:** dicas curtas com simulação de áudio e opção de parar de receber.
+
+## Equipe
+
+| Integrante | GitHub |
+| --- | --- |
+| Arthur | [@ArthurMoreira79](https://github.com/ArthurMoreira79) |
+| Filipe | [@FiliPGms](https://github.com/FiliPGms) |
+| Pedro | [@Pedrwsnk](https://github.com/Pedrwsnk) |
+| Pablo | [@pablo891](https://github.com/pablo891) |
+
+## Créditos
+
+O protótipo interativo original foi desenvolvido por **Filipe** ([@FiliPGms](https://github.com/FiliPGms)) no repositório [FiliPGms/Guardiao_do_Ponto](https://github.com/FiliPGms/Guardiao_do_Ponto). Esta versão parte dele e acrescenta a nova identidade visual e o layout responsivo.
+
+## Licença
+
+Distribuído sob a licença MIT. Veja [`LICENSE`](LICENSE).
